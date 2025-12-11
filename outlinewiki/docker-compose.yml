@@ -1,0 +1,37 @@
+services:
+  outlinewiki:
+    container_name: outlinewiki
+    image: outlinewiki/outline:latest
+    restart: always
+    environment:
+      NODE_ENV: ${OUTLINE_NODE_ENV}
+      SECRET_KEY: ${OUTLINE_SECRET_KEY}
+      UTILS_SECRET: ${OUTLINE_UTILS_SECRET}
+      DATABASE_URL: ${OUTLINE_DATABASE_URL}
+      REDIS_URL: ${OUTLINE_REDIS_URL}
+      PGSSLMODE: ${OUTLINE_PGSSLMODE}
+      URL: ${OUTLINE_URL}
+      FORCE_ADMIN_EMAIL: ${OUTLINE_ADMIN_EMAIL}
+      GOOGLE_CLIENT_ID: ${OUTLINE_GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${OUTLINE_GOOGLE_CLIENT_SECRET}
+      GOOGLE_CALLBACK_URL: ${OUTLINE_GOOGLE_CALLBACK_URL}
+      EMAIL_SIGNIN_ENABLED: ${OUTLINE_EMAIL_SIGNIN_ENABLED}
+      FILE_STORAGE: ${OUTLINE_FILE_STORAGE}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+      SMTP_HOST: ${OUTLINE_SMTP_HOST}
+      SMTP_PORT: ${OUTLINE_SMTP_PORT}
+      SMTP_SECURE: ${OUTLINE_SMTP_SECURE}
+      SMTP_USERNAME: ${OUTLINE_SMTP_USERNAME}
+      SMTP_PASSWORD: ${OUTLINE_SMTP_PASSWORD}
+      SMTP_FROM_EMAIL: ${OUTLINE_SMTP_FROM}
+      SMTP_REPLY_EMAIL: ${OUTLINE_SMTP_REPLY}
+    volumes:
+      - ./outline/data:/var/lib/outline
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

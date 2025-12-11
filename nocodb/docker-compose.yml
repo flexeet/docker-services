@@ -1,0 +1,24 @@
+services:
+  nocodb:
+    container_name: nocodb
+    image: nocodb/nocodb:latest
+    restart: always
+    environment:
+      NODE_OPTIONS: ${NODE_OPTIONS}
+      NC_DB: ${NC_DB}
+      NC_ADMIN_EMAIL: ${NC_ADMIN_EMAIL}
+      NC_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}
+      NC_PUBLIC_URL: ${NC_PUBLIC_URL}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    volumes:
+      - ./nocodb/nc:/usr/app/data/nc
+      - ./nocodb/noco:/usr/app/data/noco
+      - ./nocodb/noco.db:/usr/app/data/noco.db
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

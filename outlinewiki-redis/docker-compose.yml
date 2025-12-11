@@ -1,0 +1,11 @@
+services:
+  outlinewiki-redis:
+    container_name: outlinewiki-redis
+    image: redis:7
+    restart: always
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

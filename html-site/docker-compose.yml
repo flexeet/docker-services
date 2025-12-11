@@ -1,0 +1,17 @@
+services:
+  html-site:
+    container_name: html-site
+    image: nginx:alpine
+    restart: always
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    environment:
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

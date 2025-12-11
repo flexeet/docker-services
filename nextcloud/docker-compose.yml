@@ -1,0 +1,31 @@
+services:
+  nextcloud:
+    container_name: nextcloud
+    image: nextcloud
+    restart: always
+    environment:
+      MYSQL_HOST: ${NEXTCLOUD_MYSQL_HOST}
+      MYSQL_DATABASE: ${NEXTCLOUD_MYSQL_DATABASE}
+      MYSQL_USER: ${NEXTCLOUD_MYSQL_USER}
+      MYSQL_PASSWORD: ${NEXTCLOUD_MYSQL_PASSWORD}
+      PHP_MEMORY_LIMIT: ${NEXTCLOUD_PHP_MEMORY_LIMIT}
+      UPLOAD_MAX_FILESIZE: ${NEXTCLOUD_UPLOAD_MAX_FILESIZE}
+      POST_MAX_SIZE: ${NEXTCLOUD_POST_MAX_SIZE}
+      TZ: ${NEXTCLOUD_TZ}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    volumes:
+      - ./nextcloud_data:/var/www/html
+      - ./nextcloud_apps:/var/www/html/custom_apps
+      - ./nextcloud_config:/var/www/html/config
+      - ./nextcloud_data_files:/var/www/html/data
+      - ./rocketchat_data/files:/mnt/rocketchat_files:ro
+      - ./nocodb/nc/uploads/noco:/mnt/nocodb_files:ro
+      - ./outline/uploads:/mnt/outline_uploads:ro
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

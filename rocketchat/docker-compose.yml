@@ -1,0 +1,26 @@
+services:
+  rocketchat:
+    container_name: rocketchat
+    image: registry.rocket.chat/rocketchat/rocket.chat:latest
+    restart: always
+    environment:
+      MONGO_URL: ${ROCKETCHAT_MONGO_URL}
+      ROOT_URL: ${ROCKETCHAT_ROOT_URL}
+      PORT: ${PORT}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_NAME: ${ADMIN_NAME}
+      ADMIN_PASS: ${ADMIN_PASS}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      FileUpload_Storage_Type: ${ROCKETCHAT_UPLOAD_TYPE}
+      FileUpload_FileSystemPath: ${ROCKETCHAT_UPLOAD_PATH}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    volumes:
+      - ./rocketchat_data/files:/mnt/data/rocketchat
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

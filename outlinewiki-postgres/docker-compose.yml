@@ -1,0 +1,17 @@
+services:
+  outlinewiki-postgres:
+    container_name: outlinewiki-postgres
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./outline/db:/var/lib/postgresql/data
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

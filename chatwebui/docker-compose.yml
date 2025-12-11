@@ -1,0 +1,28 @@
+services:
+  chatwebui:
+    container_name: chatwebui
+    image: ghcr.io/open-webui/open-webui:main
+    restart: always
+    environment:
+      ENABLE_PERSISTENT_CONFIG: ${ENABLE_PERSISTENT_CONFIG}
+      OLLAMA_WEBUI_APP_NAME: ${OLLAMA_WEBUI_APP_NAME}
+      OLLAMA_WEBUI_APP_LOGO: ${OLLAMA_WEBUI_APP_LOGO}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    volumes:
+      - ./webui_data:/app/backend/data
+      - ./custom:/app/public/custom
+      - ./custom/openwebui_icon.png:/app/build/static/favicon.png
+      - ./custom/openwebui_icon.png:/app/build/static/favicon-96x96.png
+      - ./custom/openwebui_icon.svg:/app/build/static/favicon.svg
+      - ./custom/openwebui_icon.ico:/app/build/static/favicon.ico
+      - ./custom/openwebui_icon.png:/app/build/static/apple-touch-icon.png
+      - ./custom/openwebui_icon.png:/app/build/static/splash.png
+      - ./custom/openwebui_icon.png:/app/build/static/splash-dark.png
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

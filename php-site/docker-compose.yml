@@ -1,0 +1,27 @@
+services:
+  php-fpm:
+    container_name: php-fpm
+    image: php:8.2-fpm
+    restart: always
+    volumes:
+      - ./site:/var/www/html:ro
+    networks:
+      - flexeet-network
+
+  php-web:
+    container_name: php-web
+    image: nginx:alpine
+    restart: always
+    volumes:
+      - ./site:/var/www/html:ro
+      - ./nginx:/etc/nginx/conf.d:ro
+    environment:
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true

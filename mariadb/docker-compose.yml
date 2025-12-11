@@ -1,0 +1,20 @@
+services:
+  mariadb:
+    container_name: mariadb
+    image: mariadb:11
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - /data/mariadb:/var/lib/mysql
+    networks:
+      - flexeet-network
+
+networks:
+  flexeet-network:
+    external: true
